@@ -15,6 +15,16 @@ import {
   ArrowRight
 } from 'lucide-react';
 import { useModal } from '@/context/ModalContext';
+import BeforeAfterBreakdown from '@/components/BeforeAfterBreakdown';
+
+/** Builds standardized 3-second breakdown asset paths for a work portfolio item. */
+const createBreakdown = (id, beforeLabel = '3D Blockout / Raw', afterLabel = 'Final Grade') => ({
+  beforeImg: `/breakdowns/work-${id}-before.jpg`,
+  afterImg: `/breakdowns/work-${id}-after.jpg`,
+  clip3s: `/breakdowns/work-${id}-3s.mp4`,
+  beforeLabel,
+  afterLabel,
+});
 
 export const workVideos = [
   {
@@ -40,7 +50,8 @@ export const workVideos = [
       { start: 0, end: 4, text: 'Midnight Paris — A fragrance born in liquid reflection.' },
       { start: 4, end: 8, text: 'Fluid dynamics and upscale product rendering.' },
       { start: 8, end: 10, text: 'Unveil your aura.' }
-    ]
+    ],
+    breakdown: createBreakdown(4, '3D Blockout / Raw', 'Final Color Grade')
   },
   {
     id: 5,
@@ -65,7 +76,8 @@ export const workVideos = [
       { start: 0, end: 3.5, text: 'Elysian Rose Edition.' },
       { start: 3.5, end: 7, text: 'Diffusion-rendered radiance and natural floral notes.' },
       { start: 7, end: 9, text: 'The essence of modern luxury.' }
-    ]
+    ],
+    breakdown: createBreakdown(5, '3D Blockout / Raw', 'Final Color Grade')
   },
   {
     id: 8,
@@ -90,7 +102,8 @@ export const workVideos = [
       { start: 0, end: 7, text: 'Next-generation botanical actives engineered for deep cellular radiance.' },
       { start: 7, end: 14, text: 'Precision micro-textures and luminous skin absorption synthesis.' },
       { start: 14, end: 20, text: 'Aura Botanical Serum — Transform your glow.' }
-    ]
+    ],
+    breakdown: createBreakdown(8, '3D Blockout / Raw', 'Final Color Grade')
   },
   {
     id: 10,
@@ -115,7 +128,8 @@ export const workVideos = [
       { start: 0, end: 7, text: 'Discover trendy styles and festive collections at unbeatable prices.' },
       { start: 7, end: 14, text: 'Lakhs of options, free cash on delivery, and effortless returns.' },
       { start: 14, end: 21, text: 'Meesho Finds — Spec Commercial by Neural Noir Studios.' }
-    ]
+    ],
+    breakdown: createBreakdown(10, 'Raw Plate / Blockout', 'Final Color Grade')
   },
   {
     id: 9,
@@ -140,7 +154,8 @@ export const workVideos = [
       { start: 0, end: 7, text: 'Celebrate every special moment with authentic warmth.' },
       { start: 7, end: 14, text: 'Unwrap joy and create memories that last forever.' },
       { start: 14, end: 22, text: 'Toing — Celebrate the good times with Neural Noir Studios.' }
-    ]
+    ],
+    breakdown: createBreakdown(9, 'Raw Frame / Blockout', 'Final Color Grade')
   },
   {
     id: 6,
@@ -165,7 +180,8 @@ export const workVideos = [
       { start: 0, end: 4, text: 'Pure refreshment, captured at 1,000 frames per second.' },
       { start: 4, end: 8, text: 'Crisp natural flavors with dynamic sensory immersion.' },
       { start: 8, end: 11, text: 'Ringa — Awaken your senses.' }
-    ]
+    ],
+    breakdown: createBreakdown(6, '3D Blockout / Raw', 'Final Color Grade')
   },
   {
     id: 3,
@@ -190,7 +206,8 @@ export const workVideos = [
       { start: 0, end: 7, text: 'Exquisite craftsmanship meets timeless luxury.' },
       { start: 7, end: 15, text: 'Pure brilliance, precision-crafted in every facet.' },
       { start: 15, end: 23, text: 'The Elysian Collection — Neural Noir Studios.' }
-    ]
+    ],
+    breakdown: createBreakdown(3, '3D Blockout / Raw', 'Final Color Grade')
   },
   {
     id: 1,
@@ -215,7 +232,8 @@ export const workVideos = [
       { start: 0, end: 8, text: 'Capturing authentic moments in cinematic 4K.' },
       { start: 8, end: 17, text: 'Dynamic motion workflows with real-world energy.' },
       { start: 17, end: 26, text: 'Everyday aesthetics elevated to commercial grade.' }
-    ]
+    ],
+    breakdown: createBreakdown(1, 'Raw Frame / Blockout', 'Final Color Grade')
   },
   {
     id: 2,
@@ -240,7 +258,8 @@ export const workVideos = [
       { start: 0, end: 5, text: 'Step into the shadows of the future.' },
       { start: 5, end: 10, text: 'Consistent character synthesis and diffusion engines.' },
       { start: 10, end: 14, text: 'Welcome to the new era of generative cinema.' }
-    ]
+    ],
+    breakdown: createBreakdown(2, '3D Blockout / Wire', 'Final Color Grade')
   },
   {
     id: 7,
@@ -265,7 +284,8 @@ export const workVideos = [
       { start: 0, end: 5, text: 'Sun-drenched luxury where coastal aesthetics meet pure indulgence.' },
       { start: 5, end: 10, text: 'Unfiltered summer energy and vibrant ocean horizons.' },
       { start: 10, end: 15, text: 'Riviera Beach Club — The ultimate retreat.' }
-    ]
+    ],
+    breakdown: createBreakdown(7, '3D Blockout / Raw', 'Final Color Grade')
   }
 ];
 
@@ -372,12 +392,13 @@ function YoutubeVideoCard({ video }) {
   const isVertical = video.aspect === 'vertical';
 
   return (
-    <div 
-      className="group flex flex-col w-full cursor-pointer relative"
-      onMouseEnter={() => setIsHovered(true)}
-      onMouseLeave={() => setIsHovered(false)}
-    >
-      <Link href={`/work/${video.id}`} className="block w-full">
+    <div className="flex flex-col w-full relative">
+      <Link
+        href={`/work/${video.id}`}
+        className="group block w-full cursor-pointer"
+        onMouseEnter={() => setIsHovered(true)}
+        onMouseLeave={() => setIsHovered(false)}
+      >
         {/* 1. Video Thumbnail Container */}
         <div className="aspect-[16/9] w-full rounded-2xl overflow-hidden bg-neutral-950 relative border border-neutral-900/60 group-hover:border-cyan-500/30 transition-all duration-300 shadow-md">
           <video
@@ -548,6 +569,9 @@ function YoutubeVideoCard({ video }) {
           </div>
         </div>
       </Link>
+
+      {/* 3. 3-Second Before/After Breakdown Under Each Video */}
+      <BeforeAfterBreakdown video={video} />
     </div>
   );
 }

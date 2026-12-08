@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ArrowLeft, ChevronLeft, ChevronRight } from 'lucide-react';
 import { workVideos } from '../page';
+import BeforeAfterBreakdown from '@/components/BeforeAfterBreakdown';
 
 export default function WorkDetail({ params }) {
   const id = parseInt(params.id);
@@ -115,6 +116,9 @@ export default function WorkDetail({ params }) {
             <p className="text-sm text-neutral-300 font-light leading-relaxed font-sans">
               {video.description}
             </p>
+
+            {/* 3-Second Before/After Breakdown */}
+            <BeforeAfterBreakdown video={video} />
           </div>
 
         </div>
