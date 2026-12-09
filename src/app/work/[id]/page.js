@@ -3,8 +3,10 @@
 import React, { useRef, useEffect } from 'react';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { ArrowLeft, ChevronLeft, ChevronRight } from 'lucide-react';
+import { ArrowLeft, ArrowUp, ChevronLeft, ChevronRight, Sparkles } from 'lucide-react';
 import { workVideos } from '../page';
+import ProductionPipeline from '@/components/ProductionPipeline';
+import { ringaPipelineStages } from '@/data/ringaPipelineData';
 
 export default function WorkDetail({ params }) {
   const id = parseInt(params.id);
@@ -23,22 +25,49 @@ export default function WorkDetail({ params }) {
   const nextVideo = workVideos[nextIndex];
 
   const videoRef = useRef(null);
+  const finalSectionRef = useRef(null);
+  const hasPipeline = id === 6;
 
-  // Play video with audio enabled on load
+  // Play video directly on load for standard detail pages;
+  // for pipeline pages (/work/6), wait until the visitor scrolls down to the final video.
   useEffect(() => {
     const videoEl = videoRef.current;
-    if (videoEl) {
-      videoEl.muted = false; // Enable audio
+    if (!videoEl) return;
+
+    const tryPlay = () => {
+      videoEl.muted = false;
       const playPromise = videoEl.play();
       if (playPromise !== undefined) {
         playPromise.catch(() => {
-          // Autoplay blocking fallback: play muted to avoid video freezing
           videoEl.muted = true;
           videoEl.play().catch(() => {});
         });
       }
+    };
+
+    if (!hasPipeline) {
+      tryPlay();
+      return undefined;
     }
-  }, [id]);
+
+    const target = finalSectionRef.current;
+    if (!target) return undefined;
+
+    let playedOnce = false;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting && !playedOnce) {
+            playedOnce = true;
+            tryPlay();
+          }
+        });
+      },
+      { threshold: 0.3 }
+    );
+    observer.observe(target);
+    return () => observer.disconnect();
+  }, [id, hasPipeline]);
 
   return (
     <main className="flex-grow bg-[#02040c] text-white min-h-screen pt-28 pb-24 relative z-10 flex flex-col justify-between overflow-x-hidden">
@@ -59,8 +88,51 @@ export default function WorkDetail({ params }) {
           </Link>
         </div>
 
-        {/* Dynamic 2-column layout */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center w-full">
+        {/* Optional Streaming Production Pipeline Shown First (Top -> Scroll -> Video Below) */}
+        {hasPipeline && (
+          <div className="mb-16">
+            <ProductionPipeline
+              stages={ringaPipelineStages}
+              projectTitle={video.shortTitle}
+              finalAnchorId="final-film"
+            />
+          </div>
+        )}
+
+        {/* Final Deliverable Video Player Section (Placed Downside Below Pipeline on /work/6) */}
+        <section
+          id="final-film"
+          ref={finalSectionRef}
+          className={`w-full ${
+            hasPipeline
+              ? 'scroll-mt-28 rounded-3xl border border-yellow-500/25 bg-[#050915]/90 p-6 sm:p-10 shadow-[0_25px_70px_rgba(0,0,0,0.85),0_0_40px_rgba(234,179,8,0.08)]'
+              : ''
+          }`}
+        >
+          {hasPipeline && (
+            <div className="flex flex-wrap items-center justify-between gap-4 pb-8 mb-8 border-b border-white/10">
+              <div>
+                <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-yellow-500/15 border border-yellow-500/35 text-[11px] font-mono uppercase tracking-widest text-yellow-400 mb-2">
+                  <Sparkles className="w-3.5 h-3.5" />
+                  <span>PHASE 06 // FINAL PRODUCT</span>
+                </div>
+                <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
+                  Final Master Commercial Film
+                </h2>
+              </div>
+              <button
+                type="button"
+                onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+                className="inline-flex items-center space-x-2 px-4 py-2 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-mono text-neutral-300 hover:text-white transition-colors cursor-pointer"
+              >
+                <ArrowUp className="w-3.5 h-3.5 text-cyan-400" />
+                <span>Back to Top of Pipeline</span>
+              </button>
+            </div>
+          )}
+
+          {/* Dynamic 2-column layout */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center w-full">
           
           {/* Left Column: Video Player (Original Aspect Support) */}
           <div className="lg:col-span-7 w-full flex justify-center">
@@ -104,9 +176,15 @@ export default function WorkDetail({ params }) {
           {/* Right Column: Private Island Style Details Card */}
           <div className="lg:col-span-5 space-y-8 font-sans">
             <div>
-              <h1 className="text-2xl md:text-3xl font-extrabold tracking-tight uppercase text-yellow-500 leading-none">
-                {video.shortTitle}
-              </h1>
+              {hasPipeline ? (
+                <h3 className="text-2xl md:text-3xl font-extrabold tracking-tight uppercase text-yellow-500 leading-none">
+                  {video.shortTitle}
+                </h3>
+              ) : (
+                <h1 className="text-2xl md:text-3xl font-extrabold tracking-tight uppercase text-yellow-500 leading-none">
+                  {video.shortTitle}
+                </h1>
+              )}
               <p className="text-xs text-neutral-400 font-mono tracking-widest uppercase mt-2">
                 {video.tagline || video.title}
               </p>
@@ -115,9 +193,23 @@ export default function WorkDetail({ params }) {
             <p className="text-sm text-neutral-300 font-light leading-relaxed font-sans">
               {video.description}
             </p>
+
+            {hasPipeline && (
+              <div className="grid grid-cols-2 gap-3 pt-2">
+                <div className="rounded-xl bg-white/[0.03] border border-white/10 p-3">
+                  <div className="text-[10px] font-mono uppercase tracking-wider text-neutral-500">Client</div>
+                  <div className="text-xs font-semibold text-neutral-200 mt-1">{video.client}</div>
+                </div>
+                <div className="rounded-xl bg-white/[0.03] border border-white/10 p-3">
+                  <div className="text-[10px] font-mono uppercase tracking-wider text-neutral-500">Pipeline Engine</div>
+                  <div className="text-xs font-semibold text-cyan-300 mt-1">{video.aiGeneration}</div>
+                </div>
+              </div>
+            )}
           </div>
 
-        </div>
+          </div>
+        </section>
 
         {/* Next/Prev Navigation Row at Bottom */}
         <div className="border-t border-neutral-900/60 mt-16 pt-8 flex items-center justify-between w-full text-xs font-mono uppercase tracking-widest">
