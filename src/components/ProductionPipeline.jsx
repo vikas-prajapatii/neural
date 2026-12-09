@@ -250,13 +250,9 @@ export default function ProductionPipeline({
             const isVerticalAsset = stage.imageAspect === 'vertical';
 
             return (
-              <motion.article
+              <article
                 key={stage.id}
                 id={`pipeline-${stage.id}`}
-                initial={{ opacity: 0, y: 24 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.15 }}
-                transition={{ duration: 0.45, ease: 'easeOut' }}
                 className="relative scroll-mt-40"
               >
                 {/* Streaming Spine Node Marker */}
@@ -375,7 +371,7 @@ export default function ProductionPipeline({
                     ))}
                   </div>
                 )}
-              </motion.article>
+              </article>
             );
           })}
         </div>

@@ -8,6 +8,7 @@ import { workVideos } from '../page';
 import ProductionPipeline from '@/components/ProductionPipeline';
 import { ringaPipelineStages } from '@/data/ringaPipelineData';
 import { midnightPipelineStages } from '@/data/midnightPipelineData';
+import { serumPipelineStages } from '@/data/serumPipelineData';
 
 const PIPELINES_BY_ID = {
   6: {
@@ -19,6 +20,11 @@ const PIPELINES_BY_ID = {
     stages: midnightPipelineStages,
     subtitle:
       'Follow the complete end-to-end creation stream—starting with Blender 3D glass flacon modeling, desert shader decoration, 4K multi-reference image-to-video rose morphs, DaVinci Resolve 65mm film grading, and custom 8-stem synth scoring—leading straight into the finished Midnight Scent commercial below.',
+  },
+  8: {
+    stages: serumPipelineStages,
+    subtitle:
+      'Follow the complete end-to-end creation stream—starting with Blender 3D fluted bottle & dropper modeling, amber glass look-dev, 4K liquid-dynamics image-to-video synthesis, DaVinci Resolve 8-node color grading, and 120 BPM HYDRATION sound design—leading straight into the finished Botanical Serum commercial below.',
   },
 };
 
