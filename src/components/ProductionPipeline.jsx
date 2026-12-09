@@ -288,7 +288,7 @@ export default function ProductionPipeline({
                       <button
                         type="button"
                         onClick={() => setLightboxStage(stage)}
-                        className="group relative w-full rounded-2xl overflow-hidden border border-white/10 bg-[#02040a] aspect-[16/10] flex items-center justify-center cursor-zoom-in shadow-xl"
+                        className="group relative w-full rounded-2xl overflow-hidden border border-white/10 bg-[#02040a] aspect-[16/9] flex items-center justify-center cursor-zoom-in shadow-xl"
                         title="Click to inspect full resolution"
                       >
                         {isVerticalAsset && (
