@@ -9,6 +9,7 @@ import ProductionPipeline from '@/components/ProductionPipeline';
 import { ringaPipelineStages } from '@/data/ringaPipelineData';
 import { midnightPipelineStages } from '@/data/midnightPipelineData';
 import { serumPipelineStages } from '@/data/serumPipelineData';
+import { elysianPipelineStages } from '@/data/elysianPipelineData';
 
 const PIPELINES_BY_ID = {
   6: {
@@ -25,6 +26,11 @@ const PIPELINES_BY_ID = {
     stages: serumPipelineStages,
     subtitle:
       'Follow the complete end-to-end creation stream—starting with Blender 3D fluted bottle & dropper modeling, amber glass look-dev, 4K liquid-dynamics image-to-video synthesis, DaVinci Resolve 8-node color grading, and 120 BPM HYDRATION sound design—leading straight into the finished Botanical Serum commercial below.',
+  },
+  5: {
+    stages: elysianPipelineStages,
+    subtitle:
+      'Follow the complete end-to-end creation stream—starting with Blender 4.0 faceted crystal bottle modeling, warm atomizer look-dev, 4K vertical mist synthesis, DaVinci Resolve 5-node Mist Boost grading, and 120 BPM Perfume Ingredients sound design—leading straight into the finished Elysian commercial below.',
   },
 };
 
