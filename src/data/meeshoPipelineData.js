@@ -76,14 +76,14 @@ export const meeshoPipelineStages = [
     step: '03',
     shortLabel: 'Img-to-Video AI',
     phaseTag: 'PHASE 03 // 4K IMAGE-TO-VIDEO UNBOXING SYNTHESIS',
-    title: '4K Widescreen Motion Synthesis & Glowing Box Reveal',
+    title: '4K Widescreen Motion Synthesis & App Discovery Reveal',
     tool: 'AI Motion Studio · 16:9 4K',
     fileRef: 'festive_meesho_reveal_v1.mp4',
     image: '/pipeline/meesho-02-img2video.jpg',
     imageAspect: 'landscape',
     accent: 'violet',
     summary:
-      'Dual input plates (Base Frame shopper phone UI + Style Reference festive box) feed into our 16:9 4K Image-to-Video engine (3840x2160 @ 30fps, Motion Medium 65, Camera Zoom In)—generating a joyful 5-second unboxing reveal with radiant golden box glow and floating sparkles.',
+      'Real boutique keyframes (shopper pulling out her smartphone, opening the Meesho app, and the festive Finds showcase) feed into our 16:9 4K Image-to-Video engine (3840x2160 @ 30fps, Motion Medium 65, Camera Zoom In)—generating natural camera push-ins and fluid apparel motion.',
     specs: [
       { label: 'Input Conditioning', value: 'Base Frame (App) + Festive Box Ref' },
       { label: 'Output Master', value: '16:9 · 4K (3840x2160) · 30fps' },
