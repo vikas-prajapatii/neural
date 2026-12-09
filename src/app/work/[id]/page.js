@@ -10,6 +10,7 @@ import { ringaPipelineStages } from '@/data/ringaPipelineData';
 import { midnightPipelineStages } from '@/data/midnightPipelineData';
 import { serumPipelineStages } from '@/data/serumPipelineData';
 import { elysianPipelineStages } from '@/data/elysianPipelineData';
+import { meeshoPipelineStages } from '@/data/meeshoPipelineData';
 
 const PIPELINES_BY_ID = {
   6: {
@@ -31,6 +32,11 @@ const PIPELINES_BY_ID = {
     stages: elysianPipelineStages,
     subtitle:
       'Follow the complete end-to-end creation stream—starting with Blender 4.0 faceted crystal bottle modeling, warm atomizer look-dev, 4K vertical mist synthesis, DaVinci Resolve 5-node Mist Boost grading, and 120 BPM Perfume Ingredients sound design—leading straight into the finished Elysian commercial below.',
+  },
+  10: {
+    stages: meeshoPipelineStages,
+    subtitle:
+      'Follow the complete end-to-end creation stream—starting with Blender 4.0 gift box & retail prop modeling, festive Meesho packaging look-dev, 4K unboxing motion synthesis, DaVinci Resolve 8-node color grading, and 122 BPM MEESHO FESTIVE sound design—leading straight into the finished commercial below.',
   },
 };
 
