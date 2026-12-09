@@ -121,7 +121,12 @@ function PipelineLightbox({ activeImage, onClose }) {
  * Interactive streaming production pipeline showing every creative & technical
  * stage from Blender 3D geometry through final audio mastering, flowing into the final video.
  */
-export default function ProductionPipeline({ stages, projectTitle, finalAnchorId = 'final-film' }) {
+export default function ProductionPipeline({
+  stages,
+  projectTitle,
+  subtitle = 'Follow the complete end-to-end creation stream—starting with raw 3D product modeling in Blender, surface decoration & look-dev shaders, 4K image-to-video synthesis, DaVinci Resolve HDR grading, and custom spatial song design—leading straight into the finished commercial below.',
+  finalAnchorId = 'final-film',
+}) {
   const [activeStageId, setActiveStageId] = useState(stages[0]?.id || '');
   const [lightboxStage, setLightboxStage] = useState(null);
 
@@ -170,7 +175,7 @@ export default function ProductionPipeline({ stages, projectTitle, finalAnchorId
               </span>
             </h1>
             <p className="text-sm sm:text-base text-neutral-300 font-light leading-relaxed max-w-3xl mt-3">
-              Follow the complete end-to-end creation stream—starting with raw 3D product modeling in Blender, surface decoration &amp; condensation shaders, 4K image-to-video synthesis, DaVinci Resolve HDR grading, and custom spatial song design—leading straight into the finished commercial below.
+              {subtitle}
             </p>
           </div>
 

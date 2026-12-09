@@ -7,6 +7,20 @@ import { ArrowLeft, ArrowUp, ChevronLeft, ChevronRight, Sparkles } from 'lucide-
 import { workVideos } from '../page';
 import ProductionPipeline from '@/components/ProductionPipeline';
 import { ringaPipelineStages } from '@/data/ringaPipelineData';
+import { midnightPipelineStages } from '@/data/midnightPipelineData';
+
+const PIPELINES_BY_ID = {
+  6: {
+    stages: ringaPipelineStages,
+    subtitle:
+      'Follow the complete end-to-end creation stream—starting with raw 3D can modeling in Blender, surface decoration & condensation shaders, 4K image-to-video splash synthesis, DaVinci Resolve HDR grading, and custom spatial song design—leading straight into the finished Ringa commercial below.',
+  },
+  4: {
+    stages: midnightPipelineStages,
+    subtitle:
+      'Follow the complete end-to-end creation stream—starting with Blender 3D glass flacon modeling, desert shader decoration, 4K multi-reference image-to-video rose morphs, DaVinci Resolve 65mm film grading, and custom 8-stem synth scoring—leading straight into the finished Midnight Scent commercial below.',
+  },
+};
 
 export default function WorkDetail({ params }) {
   const id = parseInt(params.id);
@@ -26,10 +40,11 @@ export default function WorkDetail({ params }) {
 
   const videoRef = useRef(null);
   const finalSectionRef = useRef(null);
-  const hasPipeline = id === 6;
+  const pipelineConfig = PIPELINES_BY_ID[id] || null;
+  const hasPipeline = Boolean(pipelineConfig);
 
   // Play video directly on load for standard detail pages;
-  // for pipeline pages (/work/6), wait until the visitor scrolls down to the final video.
+  // for pipeline pages (/work/6, /work/4), wait until the visitor scrolls down to the final video.
   useEffect(() => {
     const videoEl = videoRef.current;
     if (!videoEl) return;
@@ -92,8 +107,9 @@ export default function WorkDetail({ params }) {
         {hasPipeline && (
           <div className="mb-16">
             <ProductionPipeline
-              stages={ringaPipelineStages}
+              stages={pipelineConfig.stages}
               projectTitle={video.shortTitle}
+              subtitle={pipelineConfig.subtitle}
               finalAnchorId="final-film"
             />
           </div>
