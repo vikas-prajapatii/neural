@@ -12,6 +12,7 @@ import { serumPipelineStages } from '@/data/serumPipelineData';
 import { elysianPipelineStages } from '@/data/elysianPipelineData';
 import { meeshoPipelineStages } from '@/data/meeshoPipelineData';
 import { beachClubPipelineStages } from '@/data/beachClubPipelineData';
+import { jewelryPipelineStages } from '@/data/jewelryPipelineData';
 
 const PIPELINES_BY_ID = {
   6: {
@@ -43,6 +44,11 @@ const PIPELINES_BY_ID = {
     stages: beachClubPipelineStages,
     subtitle:
       'Follow the complete end-to-end creation stream—starting with Blender 4.0 Ciel Mar archway & pool modeling, signature cocktail shader look-dev, 9:16 4K coastal motion synthesis, DaVinci Resolve aqua-teal grading, and 118 BPM Summer In Retrograde sound design—leading straight into the finished Beach Club film below.',
+  },
+  3: {
+    stages: jewelryPipelineStages,
+    subtitle:
+      'Follow the complete end-to-end creation stream—starting with Blender 4.0 diamond necklace & velvet case modeling, 18K gold & gem dispersion look-dev, 16:9 4K macro orbit motion synthesis, DaVinci Resolve 8-node diamond sparkle grading, and 92 BPM orchestral scoring—leading straight into the finished Luxury Jewelry film below.',
   },
 };
 
