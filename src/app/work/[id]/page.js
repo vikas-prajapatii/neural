@@ -11,6 +11,7 @@ import { midnightPipelineStages } from '@/data/midnightPipelineData';
 import { serumPipelineStages } from '@/data/serumPipelineData';
 import { elysianPipelineStages } from '@/data/elysianPipelineData';
 import { meeshoPipelineStages } from '@/data/meeshoPipelineData';
+import { beachClubPipelineStages } from '@/data/beachClubPipelineData';
 
 const PIPELINES_BY_ID = {
   6: {
@@ -37,6 +38,11 @@ const PIPELINES_BY_ID = {
     stages: meeshoPipelineStages,
     subtitle:
       'Follow the complete end-to-end creation stream—starting with Blender 4.0 gift box & retail prop modeling, festive Meesho packaging look-dev, 4K unboxing motion synthesis, DaVinci Resolve 8-node color grading, and 122 BPM MEESHO FESTIVE sound design—leading straight into the finished commercial below.',
+  },
+  7: {
+    stages: beachClubPipelineStages,
+    subtitle:
+      'Follow the complete end-to-end creation stream—starting with Blender 4.0 Ciel Mar archway & pool modeling, signature cocktail shader look-dev, 9:16 4K coastal motion synthesis, DaVinci Resolve aqua-teal grading, and 118 BPM Summer In Retrograde sound design—leading straight into the finished Beach Club film below.',
   },
 };
 
