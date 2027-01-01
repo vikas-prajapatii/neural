@@ -139,8 +139,9 @@ function BlogCard({ post, postIndex, postImg }) {
 export default function BlogFeedPage() {
   const allPosts = Object.values(blogData);
 
-  // 3 static posts shown forever
+  // Featured & static posts shown on the main blog feed
   const staticSlugs = [
+    'why-ai-advertising-is-better-than-traditional-advertising',
     'shift-to-genai-video',
     'data-isolation-copyright-safety-enterprise-ai',
     'enterprise-ai-solutions-decoupling-costs'
